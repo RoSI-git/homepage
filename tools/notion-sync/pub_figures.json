@@ -82,5 +82,6 @@
  "timeconsistentdepthestimationfor2dto3dconversionsystemusingcolorhistogramandvariancemap": "C1.jpg",
  "histogrambasednoniterativeglobalmotionestimation": "C2.jpg",
  "mitigatingmemorizationinsampleselectionforlearningwithnoisylabels": "C5.jpg",
- "c2contentawaretokencompressionforefficientvideollms": "C58.jpg"
+ "c2contentawaretokencompressionforefficientvideollms": "C58.jpg",
+ "efficientvisualtokencompressionfor3dquestionanswering": "C49.jpg"
 }
