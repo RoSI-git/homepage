@@ -904,3 +904,4 @@ ol.values { list-style: none; padding: 0; margin: 0; counter-reset: v; }
 /* below the text the cards take all the height that is left on the first screen */
 .hero-slides.hero-slides-fit.is-flow { --cw: min(72vw, 1400px, calc((100svh - 68px - var(--txt-h, 250px) - 28px) * 1.515)); }
 .has-slides .hero-slides-fit + .eyebrow { margin-top: clamp(6px, 1.5vh, 16px); }
+.hero-slides.is-flow .hero-slides-dots { bottom: calc(14px + clamp(14px, 2.2vh, 22px)); z-index: 30; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
