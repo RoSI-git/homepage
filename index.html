@@ -11,7 +11,7 @@ description: "Computer Vision & Signal Processing Lab (CVSP) at Pusan National U
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     {% if home.slides and home.slides.size > 0 %}
-    <div class="hero-slides" data-hero-slides>
+    <div class="hero-slides hero-slides-fit" data-hero-slides>
       {% for img in home.slides %}<img src="{{ '/' | append: img | relative_url }}" alt=""{% if forloop.first %} class="is-on"{% else %} loading="lazy"{% endif %}>{% endfor %}
     </div>
     {% endif %}

@@ -741,65 +741,73 @@ window.cvspReach = function (el, fn) {
   document.querySelectorAll(".project-grid .project, .pj-table tbody tr").forEach(function (c) { window.cvspAnimate(c); });   /* Projects pages */
 })();
 
-/* home hero photo carousel (Notion main page "oopy:slide"): the current photo in the middle,
-   neighbours peeking in at the sides; slides sideways every 4.5 s, endless loop; arrows, dots, swipe */
+/* home hero photo carousel (Notion main page "oopy:slide"): a 3D card flow. The current photo stands flat in the
+   middle; the others fan out to both sides, turned slightly away, pushed back and dimmed. Moves every 4.5 s, endless
+   loop; arrows, dots, swipe, and clicking a side card brings it to the middle. */
 (function () {
   var box = document.querySelector("[data-hero-slides]");
   if (!box) return;
-  var orig = Array.prototype.slice.call(box.querySelectorAll("img")), n = orig.length;
+  var all = Array.prototype.slice.call(box.querySelectorAll("img")), n = all.length;
   if (!n) return;
-  var K = Math.min(2, n), track = document.createElement("div"); track.className = "hero-slides-track";
-  orig.forEach(function (im) { im.classList.remove("is-on"); im.loading = "eager"; });
-  var head = orig.slice(-K).map(function (im) { var c = im.cloneNode(); c.setAttribute("aria-hidden", "true"); return c; });
-  var tail = orig.slice(0, K).map(function (im) { var c = im.cloneNode(); c.setAttribute("aria-hidden", "true"); return c; });
-  head.concat(orig, tail).forEach(function (im) { track.appendChild(im); });
-  box.appendChild(track);
-  var all = track.children, pos = K, timer = null, busy = false;
-  var place = function (anim) {
-    var sw = all[0].getBoundingClientRect().width, gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.classList.toggle("is-moving", !!anim);
-    track.style.transform = "translateX(" + (box.clientWidth / 2 - sw / 2 - pos * (sw + gap)) + "px)";
-    for (var i = 0; i < all.length; i++) all[i].classList.toggle("is-on", i === pos);
-    var cur = ((pos - K) % n + n) % n;
+  box.classList.add("is-flow");
+  var stage = document.createElement("div"); stage.className = "hero-flow-stage";
+  all.forEach(function (im) { im.classList.remove("is-on"); im.loading = "eager"; stage.appendChild(im); });
+  box.appendChild(stage);
+  var cur = 0, timer = null;
+  var dots = document.createElement("div"); dots.className = "hero-slides-dots";
+  var hero = box.closest(".hero"), inner = box.parentNode;
+  var fit = function () {   // how much of the first screen the text takes, so the cards can use the rest of it
+    if (!box.classList.contains("hero-slides-fit")) return;
+    var st = getComputedStyle(inner);
+    var txt = inner.getBoundingClientRect().height - box.getBoundingClientRect().height;   // text, gaps and paddings
+    box.style.setProperty("--txt-h", Math.round(txt) + "px");
+  };
+  var place = function () {
+    var cw = all[0].getBoundingClientRect().width / (parseFloat(all[0].dataset.sc) || 1) || box.clientWidth * .45;
+    var phone = box.clientWidth < 760;
+    for (var i = 0; i < n; i++) {
+      var d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;   // shortest way round the loop
+      var a = Math.abs(d), sg = d < 0 ? -1 : 1;
+      // one card on each side, pushed out so its outer edge meets the screen edge; the rest wait beyond, hidden
+      var half = box.clientWidth / 2, x1 = Math.max(cw * .62, half - cw * .45);
+      var xa = a === 0 ? 0 : x1 + cw * .9 * (a - 1);
+      var x = sg * (phone ? cw * .78 * a : xa);
+      var sc = a ? Math.pow(.9, a) : 1, im = all[i];
+      im.dataset.sc = sc;
+      im.style.transform = "translateX(" + x.toFixed(1) + "px) translateZ(" + (-a * 160) + "px) rotateY(" + (-sg * Math.min(a, 2) * 14) + "deg) scale(" + sc.toFixed(3) + ")";
+      im.style.zIndex = 20 - a;
+      im.style.opacity = a > 1 ? 0 : 1;
+      im.style.filter = a ? "brightness(" + (a > 2 ? .3 : a > 1 ? .4 : .55) + ")" : "none";
+      im.classList.toggle("is-on", a === 0);
+      im.setAttribute("aria-hidden", a ? "true" : "false");
+    }
     for (var j = 0; j < dots.children.length; j++) dots.children[j].classList.toggle("is-on", j === cur);
   };
-  var dots = document.createElement("div"); dots.className = "hero-slides-dots";
-  var go = function (to) {
-    if (busy || n < 2) return;
-    busy = true; pos = to; place(true);
-    setTimeout(function () {
-      // stepped onto a copy at either end: jump to the real photo without animation
-      if (pos >= K + n) { pos -= n; place(false); }
-      else if (pos < K) { pos += n; place(false); }
-      busy = false;
-    }, 820);
-  };
+  var go = function (to) { cur = ((to % n) + n) % n; place(); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var restart = function () { clearInterval(timer); if (!reduce && n > 1) timer = setInterval(function () { go(pos + 1); }, 4500); };
+  var restart = function () { clearInterval(timer); if (!reduce && n > 1) timer = setInterval(function () { go(cur + 1); }, 9000); };
   if (n > 1) {
     for (var i = 0; i < n; i++) (function (i) {
       var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Photo " + (i + 1));
-      d.addEventListener("click", function () { go(K + i); restart(); }); dots.appendChild(d);
+      d.addEventListener("click", function () { go(i); restart(); }); dots.appendChild(d);
     })(i);
     box.appendChild(dots);
     [["prev", -1, "Previous photo", "\u2039"], ["next", 1, "Next photo", "\u203A"]].forEach(function (x) {
       var btn = document.createElement("button"); btn.type = "button"; btn.className = "hero-slides-arrow is-" + x[0];
       btn.setAttribute("aria-label", x[2]); btn.textContent = x[3];
-      btn.addEventListener("click", function () { go(pos + x[1]); restart(); }); box.appendChild(btn);
+      btn.addEventListener("click", function () { go(cur + x[1]); restart(); }); box.appendChild(btn);
     });
     var sx = null;
     box.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
     box.addEventListener("touchend", function (e) {
       if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 40) { go(pos + (dx < 0 ? 1 : -1)); restart(); }
+      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
     });
-    // click a peeking neighbour to bring it to the middle
-    for (var k = 0; k < all.length; k++) (function (k) {
-      all[k].addEventListener("click", function () { if (k !== pos) { go(k); restart(); } });
-    })(k);
+    all.forEach(function (im, k) { im.addEventListener("click", function () { if (k !== cur) { go(k); restart(); } }); });
   }
-  place(false);
-  window.addEventListener("resize", function () { place(false); });
+  fit(); place();
+  window.addEventListener("resize", function () { fit(); place(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); place(); });
   restart();
 })();
 
@@ -913,10 +921,30 @@ window.cvspReach = function (el, fn) {
   if (!chars.length) return;
   // burst: the gaussians spread evenly over the whole navy hero (not over the photo band), then drift and twinkle
   var A = { x0: 0, y0: 0, x1: 1, y1: 1 }, SL = { y0: 0, y1: 0 }, hero = box.closest(".hero"), slidesEl = hero && hero.querySelector(".hero-slides");
+  // how free a spot is: 0 on a photo card, rising smoothly to 1 within FE px of it, so the scattered gaussians
+  // thin out gently towards the photos instead of stopping at a hard line
+  var CR = [], FE = 70;
+  var open = function (x, y) {
+    var d = 1e9;
+    for (var i = 0; i < CR.length; i++) {
+      var r = CR[i], dx = Math.max(r.x0 - x, 0, x - r.x1), dy = Math.max(r.y0 - y, 0, y - r.y1);
+      d = Math.min(d, Math.sqrt(dx * dx + dy * dy));
+    }
+    var t = Math.min(1, d / FE); return t * t * (3 - 2 * t);
+  };
   var spots = function (c) {
+    if (slidesEl) {   // the photo cards as they stand right now (the middle one and one on each side)
+      var b0 = box.getBoundingClientRect(); CR = [];
+      [].forEach.call(slidesEl.querySelectorAll("img"), function (im) {
+        if (parseFloat(getComputedStyle(im).opacity) < .5) return;
+        var r = im.getBoundingClientRect(), sr = slidesEl.getBoundingClientRect();
+        if (r.right < sr.left || r.left > sr.right) return;
+        CR.push({ x0: Math.max(r.left, sr.left) - b0.left, y0: r.top - b0.top, x1: Math.min(r.right, sr.right) - b0.left, y1: r.bottom - b0.top });
+      });
+    }
     c.pts.forEach(function (p) {
       var x, y, n = 0;
-      do { x = A.x0 + Math.random() * (A.x1 - A.x0); y = A.y0 + Math.random() * (A.y1 - A.y0); } while (n++ < 40 && y > SL.y0 && y < SL.y1);
+      do { x = A.x0 + Math.random() * (A.x1 - A.x0); y = A.y0 + Math.random() * (A.y1 - A.y0); } while (n++ < 60 && Math.random() > open(x, y));
       var a = Math.random() * 6.283; p.sx = x; p.sy = y; p.ox = Math.cos(a) * .4; p.oy = Math.sin(a) * .4;
     });
   };

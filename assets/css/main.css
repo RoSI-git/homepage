@@ -888,3 +888,19 @@ ol.values { list-style: none; padding: 0; margin: 0; counter-reset: v; }
 .page-projects .group-head h2 { font-size: 1.9rem; }
 .page-projects .group-head .count { font-size: .95rem; }
 .page-projects .pj-funder { font-size: .9rem; font-weight: 600; letter-spacing: .02em; }
+/* Home hero photos as a 3D card flow (main.js adds .is-flow): middle card flat, the rest fanned out, turned and dimmed */
+.hero-slides.is-flow { --cw: calc(var(--sw) * .98); height: calc(var(--cw) / 1.515 + 28px); perspective: 1600px; overflow-x: clip; overflow-y: visible; }
+.hero-flow-stage { position: relative; height: 100%; transform-style: preserve-3d; }
+.hero-flow-stage img { position: absolute; left: 50%; top: 14px; width: var(--cw); height: auto; aspect-ratio: 1600 / 1056; margin-left: calc(var(--cw) / -2); object-fit: cover; border-radius: 18px; box-shadow: 0 24px 60px rgba(3, 12, 28, .45); cursor: pointer; backface-visibility: hidden;
+  transition: transform 1.8s cubic-bezier(.22, .8, .25, 1), filter 1.8s, opacity 1.8s; }
+.hero-flow-stage img.is-on { cursor: default; }
+.hero-slides.is-flow .hero-slides-arrow.is-prev { left: max(10px, calc(50% - var(--cw) / 2 - 76px)); }
+.hero-slides.is-flow .hero-slides-arrow.is-next { right: max(10px, calc(50% - var(--cw) / 2 - 76px)); }
+.hero-slides.is-flow .hero-slides-arrow { opacity: .92; }
+@media (max-width: 759px) { .hero-slides.is-flow { --cw: 76vw; } }
+@media (prefers-reduced-motion: reduce) { .hero-flow-stage img { transition: none; } }
+/* text on top, photo flow below it */
+.has-slides .hero-inner:has(.hero-slides-fit) { padding-top: clamp(8px, 2vh, 24px); padding-bottom: clamp(14px, 3vh, 32px); gap: clamp(6px, 1.2vh, 14px); }
+/* below the text the cards take all the height that is left on the first screen */
+.hero-slides.hero-slides-fit.is-flow { --cw: min(72vw, 1400px, calc((100svh - 68px - var(--txt-h, 250px) - 28px) * 1.515)); }
+.has-slides .hero-slides-fit + .eyebrow { margin-top: clamp(6px, 1.5vh, 16px); }
