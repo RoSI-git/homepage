@@ -1,21 +1,21 @@
 # ─────────────────────────────────────────────
-# CVSP Lab 홈페이지 기본 설정
+# RoSI Lab 홈페이지 기본 설정
 # 이 파일을 바꾼 뒤에는 로컬 미리보기(jekyll serve)를 다시 켜야 반영됩니다.
 # ─────────────────────────────────────────────
-title: CVSP Lab
-long_title: Computer Vision & Signal Processing Lab
-korean_title: 컴퓨터비전 및 신호처리 연구실
+title: RoSI Lab
+long_title: Robotics and Spatial Intelligence Lab
+korean_title: 로보틱스 및 공간지능 연구실
 university: Pusan National University
 university_ko: 부산대학교
 department: Department of Electrical & Electronics Engineering, College of Engineering
 department_ko: 공과대학 전기전자공학부
 department_short: Electronic Engineering   # 메인 첫 화면 학교 이름 옆에 표시
 description: >-
-  Computer Vision & Signal Processing Lab (CVSP) at Pusan National University.
+  Robotics and Spatial Intelligence Lab (RoSI) at Pusan National University.
   Spatial multimodal AI for understanding, generating, and interacting with the physical world.
 email: kbkong@pusan.ac.kr
 phone: "(+82) 51-510-2399"
-address: "Computer Vision & Signal Processing Lab, Dept. of Electrical & Electronics Engineering, Pusan National University, 2 Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan 46241, Republic of Korea"
+address: "Robotics and Spatial Intelligence Lab, Dept. of Electrical & Electronics Engineering, Pusan National University, 2 Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan 46241, Republic of Korea"
 # 홈 화면 "We are recruiting" 카드 문구
 recruiting: "Research Interns, M.S. Students, Ph.D. Students and Postdoctoral Researchers"
 project_pages: https://paper.pnu-cvsp.com/

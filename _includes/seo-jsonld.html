@@ -12,9 +12,9 @@
       "@type": "ResearchOrganization",
       "@id": {{ org_id | jsonify }},
       "name": {{ site.long_title | jsonify }},
-      "alternateName": [{{ site.title | jsonify }}, "CVSP", {{ site.korean_title | jsonify }}, {{ site.university_ko | append: ' ' | append: site.korean_title | jsonify }}],
+      "alternateName": [{{ site.title | jsonify }}, "RoSI", {{ site.korean_title | jsonify }}, {{ site.university_ko | append: ' ' | append: site.korean_title | jsonify }}],
       "url": {{ '/' | absolute_url | jsonify }},
-      "logo": {{ '/images/logo/cvsp-logo-dark.png' | absolute_url | jsonify }},
+      "logo": {{ '/images/logo/rosi.svg' | absolute_url | jsonify }},
       "image": {{ include.image | jsonify }},
       "description": {{ include.desc | jsonify }},
       "email": {{ site.email | prepend: 'mailto:' | jsonify }},
@@ -55,7 +55,7 @@
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
   "mainEntityOfPage": {{ include.url | jsonify }},
   "author": {"@type": "Organization", "name": {{ site.long_title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }}},
-  "publisher": {"@type": "Organization", "name": {{ site.long_title | jsonify }}, "logo": {"@type": "ImageObject", "url": {{ '/images/logo/cvsp-logo-dark.png' | absolute_url | jsonify }}}}
+  "publisher": {"@type": "Organization", "name": {{ site.long_title | jsonify }}, "logo": {"@type": "ImageObject", "url": {{ '/images/logo/rosi.svg' | absolute_url | jsonify }}}}
 }
 </script>
 {%- endif %}

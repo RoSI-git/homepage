@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 {%- comment -%} ── SEO: 제목 · 설명 · 대표 URL · 공유 미리보기 ── {%- endcomment -%}
 {%- if page.slug == 'index' -%}
-  {%- assign seo_title = site.long_title | append: ' (CVSP) · ' | append: site.university -%}
+  {%- assign seo_title = site.long_title | append: ' (RoSI) · ' | append: site.university -%}
 {%- elsif page.collection == "board" -%}
   {%- comment -%} 같은 제목(Birthday Party 등)이 여러 개면 날짜를 붙여 구분하고, 긴 소식 제목이 잘리지 않게 학교 이름은 뺍니다 {%- endcomment -%}
   {%- assign same_title = site.board | where: "title", page.title -%}
@@ -16,13 +16,13 @@
   {%- assign seo_title = site.title | append: ' · ' | append: site.university -%}
 {%- endif -%}
 {%- assign seo_desc = page.description -%}
-{%- if seo_desc == nil or seo_desc == "" -%}{%- if page.collection == "board" -%}{%- assign seo_desc = page.content | replace: '<', ' <' | strip_html | normalize_whitespace | strip -%}{%- if seo_desc.size < 50 -%}{%- assign seo_desc = page.title | append: ' — ' | append: seo_desc | append: ' (CVSP Lab, ' | append: site.university | append: ')' | replace: ' —  (', ' (' -%}{%- endif -%}{%- assign seo_desc = seo_desc | truncate: 155 -%}{%- endif -%}{%- endif -%}
-{%- if seo_desc == nil or seo_desc == "" -%}{%- if page.collection == "members" -%}{%- assign seo_desc = page.title | append: ' — ' | append: page.status | append: ' at the ' | append: site.long_title | append: ' (CVSP), ' | append: site.university | append: '.' -%}{%- endif -%}{%- endif -%}
+{%- if seo_desc == nil or seo_desc == "" -%}{%- if page.collection == "board" -%}{%- assign seo_desc = page.content | replace: '<', ' <' | strip_html | normalize_whitespace | strip -%}{%- if seo_desc.size < 50 -%}{%- assign seo_desc = page.title | append: ' — ' | append: seo_desc | append: ' (RoSI Lab, ' | append: site.university | append: ')' | replace: ' —  (', ' (' -%}{%- endif -%}{%- assign seo_desc = seo_desc | truncate: 155 -%}{%- endif -%}{%- endif -%}
+{%- if seo_desc == nil or seo_desc == "" -%}{%- if page.collection == "members" -%}{%- assign seo_desc = page.title | append: ' — ' | append: page.status | append: ' at the ' | append: site.long_title | append: ' (RoSI), ' | append: site.university | append: '.' -%}{%- endif -%}{%- endif -%}
 {%- if seo_desc == nil or seo_desc == "" -%}{%- assign seo_desc = site.description -%}{%- endif -%}
 {%- assign seo_desc = seo_desc | strip_newlines | normalize_whitespace | strip -%}
 {%- assign seo_path = page.url | replace: 'index.html', '' | replace: '.html', '' -%}
 {%- assign seo_url = seo_path | absolute_url -%}
-{%- assign seo_image = '/images/logo/og-default.png' | absolute_url -%}
+{%- assign seo_image = '/images/logo/rosi-og.png' | absolute_url -%}
 {%- if page.collection == "board" and page.image and page.image != "" -%}
   {%- if page.image contains '://' -%}{%- assign seo_image = page.image -%}{%- else -%}{%- assign seo_image = '/images/gallery/' | append: page.image | absolute_url -%}{%- endif -%}
 {%- endif %}

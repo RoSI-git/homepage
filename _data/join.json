@@ -1,14 +1,14 @@
 {
  "notice": [
-  "The CVSP Lab works on computer vision, multimodal AI, 3D/4D spatial intelligence, and visual intelligence for robots.",
+  "The RoSI Lab works on computer vision, multimodal AI, 3D/4D spatial intelligence, and visual intelligence for robots.",
   "We are always recruiting undergraduate research interns, graduate students, and postdoctoral researchers. Please contact us by email before you apply.",
   "If you are interested, please send a short introduction, your research interests, and your transcript or CV to kbkong@pusan.ac.kr."
  ],
- "intro": "The Computer Vision & Signal Processing Lab, led by Professor Kyeongbo Kong at Pusan National University, is dedicated to fostering a sustainable and collaborative research environment. We are looking for dedicated researchers to join our team. Here are some key principles of our lab:",
+ "intro": "The Robotics and Spatial Intelligence Lab, led by Professor Kyeongbo Kong at Pusan National University, is dedicated to fostering a sustainable and collaborative research environment. We are looking for dedicated researchers to join our team. Here are some key principles of our lab:",
  "principles": [
-  "CVSP promotes a respectful and inclusive lab culture.",
-  "CVSP values collaboration over competition for mutual growth.",
-  "CVSP seeks self-motivated students.",
+  "RoSI promotes a respectful and inclusive lab culture.",
+  "RoSI values collaboration over competition for mutual growth.",
+  "RoSI seeks self-motivated students.",
   "Flexible working hours and the freedom to choose your research location."
  ],
  "offer": "We offer various opportunities to join the lab, which includes internships, graduate positions, and postdoctoral appointments. Below are the details on how to apply based on your interest and current status.",
@@ -59,7 +59,7 @@
   }
  ],
  "address": [
-  "Computer Vision & Signal Processing Lab. Department of Electrical & Electronics Engineering College of Engineering, PNU",
+  "Robotics and Spatial Intelligence Lab. Department of Electrical & Electronics Engineering College of Engineering, PNU",
   "(+82) 51 - 510 - 2399"
  ]
 }

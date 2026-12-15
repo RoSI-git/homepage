@@ -698,6 +698,15 @@ def home_slides(rm):
     return out
 
 
+def lab_copy(value):
+    """Use the current name in home and recruitment copy only."""
+    return (value.replace("Computer Vision & Signal Processing Lab", "Robotics and Spatial Intelligence Lab")
+            .replace("CVSP Lab", "RoSI Lab")
+            .replace("CVSP promotes", "RoSI promotes")
+            .replace("CVSP values", "RoSI values")
+            .replace("CVSP seeks", "RoSI seeks"))
+
+
 def sync_home():
     rm = load_full(MAIN_PAGE, "main")
     if not rm: return
@@ -714,6 +723,7 @@ def sync_home():
         if in_recruit and t == "text" and x and not home["recruiting"] and "join" not in x.lower(): home["recruiting"] = x
     home["slides"] = home_slides(rm)
     if home["lede"] and home["research"]:
+        home["lede"] = lab_copy(home["lede"])
         write_json(os.path.join(ROOT, "_data/home.json"), home)
     log("home: %d research lines" % len(home["research"]))
 
@@ -758,6 +768,9 @@ def sync_contact():
     en = lambda v: [en(x) for x in v] if isinstance(v, list) else (tr.get(v.strip(), v) if isinstance(v, str) else v)
     j = {k: ([dict((kk, en(vv)) for kk, vv in x.items()) for x in v] if k == "tracks" else en(v)) for k, v in j.items()}
     if j["tracks"]:
+        j["intro"] = lab_copy(j["intro"])
+        for key in ("notice", "principles", "address"):
+            j[key] = [lab_copy(item) for item in j[key]]
         write_json(os.path.join(ROOT, "_data/join.json"), j)
     log("contact: %d notices, %d principles, %d tracks" % (len(j["notice"]), len(j["principles"]), len(j["tracks"])))
 
