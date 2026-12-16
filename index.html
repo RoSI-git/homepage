@@ -15,7 +15,6 @@ description: "Robotics and Spatial Intelligence Lab (RoSI) at Pusan National Uni
       {% for img in home.slides %}<img src="{{ '/' | append: img | relative_url }}" alt=""{% if forloop.first %} class="is-on"{% else %} loading="lazy"{% endif %}>{% endfor %}
     </div>
     {% endif %}
-    <p class="eyebrow eyebrow-hero">{{ site.university }} · {{ site.department_short }}</p>
     {% if home.slides and home.slides.size > 0 %}
     {% comment %} Sanjini & Rocky left of the lab name and lede (one group, the characters centred on it), the other friends right of it: the official guidebook images (images/logo/characters/),
        gathered from 2D gaussians (assets/js/characters-2d-data.js). On phones they stand in one row above the name. {% endcomment %}
