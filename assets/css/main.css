@@ -698,7 +698,7 @@ ol.values { list-style: none; padding: 0; margin: 0; counter-reset: v; }
 @media (max-width: 759px) { .hero-slides { --sw: 82vw; --gap: 10px; } .hero-slides-arrow { display: none; } .hero.has-slides { --mascot-room: 14px; } }
 .has-slides .hero-slides + .eyebrow { margin-top: clamp(14px, 3vh, 30px); }
 .has-slides .hero-title { margin-top: clamp(2px, .8vh, 8px); }
-.has-slides .hero-lede { margin-top: clamp(4px, 1.2vh, 12px); line-height: 1.75; }
+.has-slides .hero-lede { margin-top: 14px; line-height: 1.5; text-wrap: balance; }
 /* Latest News previews: show the whole picture (posters, letters), not a crop */
 .feed-news .bcard-img img { object-fit: contain; background: #fff; }
 /* member pages: the profile box looks like the Notion callout (white, thin border) */
@@ -789,11 +789,11 @@ ol.values { list-style: none; padding: 0; margin: 0; counter-reset: v; }
 .hero-chars .hero-text { position: relative; z-index: 3; display: grid; justify-items: center; padding-inline: 16px; text-align: center; }
 .hero-chars .hero-title { margin: 0; }
 .hero-chars canvas { position: absolute; top: -28px; left: 0; width: 100%; height: calc(100% + 28px); pointer-events: none; z-index: 2; }
-.hero-chars img { position: absolute; opacity: 0; cursor: pointer; user-select: none; -webkit-user-drag: none; z-index: 1; }
-.hero-chars img.float { animation: char-bob 3.2s ease-in-out infinite; }
-.hero-chars img:nth-of-type(2n).float { animation-delay: -1.6s; }
+.hero-chars > img { position: absolute; opacity: 0; cursor: pointer; user-select: none; -webkit-user-drag: none; z-index: 1; }
+.hero-chars > img.float { animation: char-bob 3.2s ease-in-out infinite; }
+.hero-chars > img:nth-of-type(2n).float { animation-delay: -1.6s; }
 @keyframes char-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
-@media (prefers-reduced-motion: reduce) { .hero-chars img.float { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-chars > img.float { animation: none; } }
 
 /* Gallery > Birthday Party: a small calendar per month, one block per year */
 .bday-cal { margin-top: 8px; }
