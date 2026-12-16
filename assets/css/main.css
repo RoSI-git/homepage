@@ -167,6 +167,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- hero ---------- */
+.hero-wordmark { width: min(4.5em, 76vw); height: auto; filter: invert(1); }
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
   background: radial-gradient(120% 80% at 80% 30%, #2a5694 0%, var(--hero-bg) 62%);
