@@ -7,13 +7,6 @@ description: "Robotics and Spatial Intelligence Lab (RoSI) at Pusan National Uni
 
 {% assign home = site.data.home %}
 {% assign intro = home.lede | default: site.description | replace: "with Physical world", "with the physical world" %}
-{% unless intro contains "CVSP" %}
-  {% if intro contains "RoSI Lab" %}
-    {% assign intro = intro | replace_first: "RoSI Lab", "RoSI Lab (formerly CVSP Lab)" %}
-  {% else %}
-    {% assign intro = intro | prepend: "RoSI Lab was formerly known as CVSP Lab. " %}
-  {% endif %}
-{% endunless %}
 <section class="hero{% if site.hero_mascot and site.hero_mascot != "" %} has-mascot{% endif %}{% if home.slides and home.slides.size > 0 %} has-slides{% endif %}" aria-labelledby="hero-title">
   {% unless home.slides and home.slides.size > 0 %}<canvas class="hero-canvas" id="splat-canvas" aria-hidden="true"{% if site.hero_mascot and site.hero_mascot != "" %} data-mascot="{{ site.hero_mascot | prepend: '/images/logo/' | relative_url }}"{% endif %}></canvas>{% endunless %}
   <div class="hero-grid" aria-hidden="true"></div>
@@ -28,11 +21,11 @@ description: "Robotics and Spatial Intelligence Lab (RoSI) at Pusan National Uni
        gathered from 2D gaussians (assets/js/characters-2d-data.js). On phones they stand in one row above the name. {% endcomment %}
     {% capture lede %}<p class="hero-lede">{{ intro }}</p>{% endcapture %}
     <div class="hero-chars" data-hero-chars data-src="{{ '/images/logo/characters/' | relative_url }}"><canvas aria-hidden="true"></canvas>
-    <div class="hero-text"><h1 id="hero-title" class="hero-title"><img class="hero-wordmark" src="{{ '/images/logo/rosi-lab.svg' | relative_url }}" width="480" height="88" alt="RoSI Lab"></h1>
+    <div class="hero-text"><h1 id="hero-title" class="hero-title">Robotics and <span class="nowrap">Spatial Intelligence Lab</span></h1>
     {{ lede }}</div>
     </div>
     {% else %}
-    <h1 id="hero-title" class="hero-title"><img class="hero-wordmark" src="{{ '/images/logo/rosi-lab.svg' | relative_url }}" width="480" height="88" alt="RoSI Lab"></h1>
+    <h1 id="hero-title" class="hero-title">Robotics and <span class="nowrap">Spatial Intelligence Lab</span></h1>
     <p class="hero-lede">{{ intro }}</p>
     {% endif %}
     {% unless home.slides and home.slides.size > 0 %}<div class="hero-actions">
