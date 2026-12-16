@@ -135,7 +135,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
 .brand:hover { color: inherit; }
-.brand-logo { height: 34px; width: auto; }
+.brand-logo { height: 44px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 4px; }
 .site-nav a {
   color: #3d4f68; text-decoration: none; font-size: .92rem; font-weight: 500;
@@ -504,7 +504,7 @@ img.avatar { object-fit: cover; }  /* 틀은 4:5 고정. 새 사진은 미리 4:
 .site-footer a { color: var(--hero-ink); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; }
 .footer-id { display: grid; gap: 8px; }
-.footer-logo { height: 48px; width: auto; margin-bottom: 8px; }
+.footer-logo { height: 56px; width: auto; margin-bottom: 8px; }
 .footer-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
 .footer-contact dt { color: var(--hero-muted); }
 .footer-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(157,176,200,.15); font-size: .78rem; }
