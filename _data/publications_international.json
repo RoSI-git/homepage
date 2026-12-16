@@ -1,5 +1,22 @@
 [
  {
+  "id": "J34",
+  "type": "journal",
+  "year": 2027,
+  "title": "Real-Time Angular-Temporal Interpolation Framework for Efficient High-Resolution Light Field Synthesis",
+  "venue": "IEEE Access, 2027",
+  "authors": [
+   "Hyeonjun Kim*",
+   "Keejeong Lee*",
+   "Seunghun Moon*",
+   "Chae Eun Rhee",
+   "Joonsoo Kim",
+   "Kugjin Yun",
+   "Kyeongbo Kong",
+   "Suk-Ju Kang†"
+  ]
+ },
+ {
   "id": "C58",
   "type": "conference",
   "year": 2027,
