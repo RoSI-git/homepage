@@ -710,7 +710,9 @@ ol.values { list-style: none; padding: 0; margin: 0; counter-reset: v; }
 .member-body h2 { margin: 28px 0 6px; } .member-body h3 { margin: 18px 0 4px; }
 .member-body hr { margin: 0 0 10px; }
 .member-body .board-cols { margin-bottom: 8px; }
-.nb-gap { display: none; }
+/* posts follow Notion spacing too: one Enter = next line (close together), an empty Notion line (Enter twice) = a visible gap */
+.board-body:not(.member-body) > p:not(.nb-gap) + p:not(.nb-gap) { margin-top: -12px; }
+.board-body:not(.member-body) > .nb-gap { display: block; height: 0; margin: 0; }
 .member-body .nb-gap { display: block; height: .9em; margin: 0; }
 
 .has-slides .hero-canvas { z-index: 3; pointer-events: none; }

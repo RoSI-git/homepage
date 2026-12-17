@@ -63,5 +63,3 @@ notion_id: c0fd4c36-040f-40e3-a637-b8eb1578cad4
 - 딥러닝을 이용한 반도체 이미지 불량 분류 및 개선 <u>**BY 박승현**</u>
 
   [📎 \[20240221\] 세미나 자료 - 박승현.pdf](/images/gallery/board/seminar-2024-01-20-2024-winter-vacation-seminar/11.pdf)
-
-  <p class="nb-gap"></p>

@@ -89,11 +89,3 @@ notion_id: 77cc29c3-3c48-411f-8dea-523f539998dd
 <details markdown="1"><summary>발표자료</summary>
 
 </details>
-
-<p class="nb-gap"></p>
-
-<p class="nb-gap"></p>
-
-<p class="nb-gap"></p>
-
-<p class="nb-gap"></p>

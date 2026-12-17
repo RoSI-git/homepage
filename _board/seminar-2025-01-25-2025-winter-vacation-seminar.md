@@ -8,8 +8,6 @@ image: ""
 show_cover: false
 notion_id: 1e7abcc9-0e34-802c-af19-ea5240e2ad1f
 ---
-<p class="nb-gap"></p>
-
 <figure class="board-fig"><img src="/images/gallery/board/seminar-2025-01-25-2025-winter-vacation-seminar/01.jpg" alt="" loading="lazy"></figure>
 
 2025-01-25 
@@ -99,11 +97,3 @@ notion_id: 1e7abcc9-0e34-802c-af19-ea5240e2ad1f
 - CS231 및 CNN 코드 <u>**BY 김소형**</u>
 
   [📎 \[2025 winter seminar\] 김소형.pdf](/images/gallery/board/seminar-2025-01-25-2025-winter-vacation-seminar/12.pdf)
-
-<p class="nb-gap"></p>
-
-<p class="nb-gap"></p>
-
-<p class="nb-gap"></p>
-
-<p class="nb-gap"></p>

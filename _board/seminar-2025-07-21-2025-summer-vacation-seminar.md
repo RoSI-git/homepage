@@ -8,8 +8,6 @@ image: ""
 show_cover: false
 notion_id: 237abcc9-0e34-8037-b0d5-e3a6c8dccb87
 ---
-<p class="nb-gap"></p>
-
 <figure class="board-fig"><img src="/images/gallery/board/seminar-2025-07-21-2025-summer-vacation-seminar/01.jpg" alt="" loading="lazy"></figure>
 
 2025-07-21 
@@ -148,5 +146,3 @@ notion_id: 237abcc9-0e34-8037-b0d5-e3a6c8dccb87
 발표자: [김소형](/members/sohyeong/)
 
 [📎 \[2025 summer seminar\] 김소형.pdf](/images/gallery/board/seminar-2025-07-21-2025-summer-vacation-seminar/12.pdf)
-
-<p class="nb-gap"></p>

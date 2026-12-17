@@ -110,6 +110,9 @@ class Renderer:
         out = self.render_list(self.children(self.blocks[pid]), 0)
         text = "\n".join(out)
         text = re.sub(r'\n{3,}', '\n\n', text).strip()
+        # empty Notion lines at the very start or end of a post only add space under the page
+        gap = r'<p class="nb-gap"></p>'
+        text = re.sub(r'^(?:%s\s*)+|(?:\s*%s)+$' % (gap, gap), '', text)
         if "{{" in text or "{%" in text:
             text = "{% raw %}\n" + text + "\n{% endraw %}"
         return text
