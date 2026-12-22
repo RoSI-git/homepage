@@ -1,5 +1,16 @@
 [
  {
+  "id": "J35",
+  "type": "journal",
+  "year": 2027,
+  "title": "HeadReconKV: Accelerating Query-Agnostic KV Cache Compression via Head-Selective Context Reconstruction",
+  "venue": "IEEE Access, 2027",
+  "authors": [
+   "Changwoo Baek",
+   "Kyeongbo Kong"
+  ]
+ },
+ {
   "id": "J34",
   "type": "journal",
   "year": 2027,
