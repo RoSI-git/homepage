@@ -873,7 +873,7 @@ window.cvspReach = function (el, fn) {
   var go = function (k) {
     var n = pages(); page = (k + n) % n;            // wraps around like the hero photos
     var c = cards[Math.min(cards.length - 1, page * per())];
-    strip.scrollTo({ left: c ? c.offsetLeft - strip.offsetLeft - 2 : 0, behavior: "smooth" });
+    strip.scrollTo({ left: c ? c.offsetLeft - cards[0].offsetLeft : 0, behavior: "smooth" });  // measured from the first card: the strip and the cards can have different offsetParents on wide screens
     if (dots) { dots.innerHTML = ""; for (var i = 0; i < n; i++) { var d = document.createElement("span"); if (i === page) d.className = "is-on"; dots.appendChild(d); } }
   };
   if (prev) prev.addEventListener("click", function () { go(page - 1); });
