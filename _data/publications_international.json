@@ -29,11 +29,33 @@
   ]
  },
  {
+  "id": "C59",
+  "type": "conference",
+  "year": 2027,
+  "title": "OpenAttention: One Percent Is Enough with Tail Proxies",
+  "venue": "International Conference on Learning Representations (ICLR), Apr. 2027",
+  "authors": [
+   "Hyunwoo Yu*",
+   "Jongbeom Lee",
+   "Jaemin Choi",
+   "Jincheol Yang",
+   "Yubin Cho",
+   "Joonsik Nam",
+   "Seunghun Moon",
+   "Jung-Woo Chang",
+   "Bongjoon Hyun",
+   "Kyomin Sohn",
+   "Kyeongbo Kong†",
+   "Suk-Ju Kang†"
+  ],
+  "note": "Top-tier AI Conference, Acceptance Rate: 24%"
+ },
+ {
   "id": "C58",
   "type": "conference",
   "year": 2027,
   "title": "C²: Content-aware token compression for Efficient Video LLMs",
-  "venue": "Association for the Advancement of Artificial Intelligence (AAAI), Feb. 2027",
+  "venue": "AAAI Conference on Artificial Intelligence (AAAI), Feb. 2027",
   "authors": [
    "Joonsik Nam*",
    "Hyunbin_Kim",
@@ -41,6 +63,7 @@
    "Kyeongbo Kong†",
    "Suk-Ju Kang†"
   ],
+  "note": "Top-tier AI Conference, Acceptance Rate: 13.2%",
   "figure": "C58.jpg"
  },
  {
