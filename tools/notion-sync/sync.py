@@ -98,6 +98,8 @@ class Media:
         self.rm, self.folder, self.web, self.n = rm, folder, web, 0
         self.paths = []
         self.failed = 0
+        if os.path.basename(os.path.normpath(folder)) in ("pages", "board", "gallery", "seminar", ""):
+            raise ValueError("Media folder must be one page's own folder, not %s" % folder)   # guard against wiping every page's images
         if os.path.isdir(folder): shutil.rmtree(folder)
 
     def __call__(self, kind, src, block, caption):
@@ -232,6 +234,7 @@ def sync_members():
         b = rm["block"].get(i)
         if not b or not b.get("alive", True): continue
         if plain(get(b, "id_hidden")) == "Yes": continue
+        if not N(plain(get(b, "name"))).strip(): continue   # a blank row just added in Notion: no page yet
         people.append(dict(id=i, name=N(plain(get(b, "name"))), status=plain(get(b, "status")),
                            edited=b.get("last_edited_time"), block=b))
     changed = 0
@@ -250,6 +253,7 @@ def sync_members():
                 if v.get("type") == "code":
                     m = m or re.search(r'cleanUrl:\s*"/members/([\w.-]+)"', plain((v.get("properties") or {}).get("title")))
             slug = m.group(1) if m else re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-")
+            slug = slug or "member-" + p["id"][:8]   # never empty: an empty slug would point at the whole image folder
             MEMBER_URLS[p["id"]] = "/members/%s/" % slug
             p.update(slug=slug, rm=prm)
         else:
