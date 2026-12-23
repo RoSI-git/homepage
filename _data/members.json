@@ -130,10 +130,10 @@
     "page": "/members/junsu/"
    },
    {
-    "name": "Sang Yeon Yoon",
-    "name_ko": "윤상연",
-    "photo": "notion/sang-yeon-card.jpg",
-    "page": "/members/sang-yeon/"
+    "name": "Sangyeon Yoon",
+    "name_ko": "",
+    "page": "/members/sang-yeon/",
+    "photo": "notion/sang-yeon-card.jpg"
    }
   ]
  },
@@ -147,14 +147,16 @@
     "page": "/members/jongwon-choi/"
    },
    {
-    "name": "Kim Jae Deok",
+    "name": "Jaedeok Kim",
     "name_ko": "",
-    "page": "/members/kim-jae-deok/"
+    "page": "/members/jaedeok-kim/",
+    "photo": "notion/jaedeok-kim-card.jpg"
    },
    {
-    "name": "Yang Joonhyuk",
+    "name": "Joonhyuk Yang",
     "name_ko": "",
-    "page": "/members/yang-joonhyuk/"
+    "page": "/members/joonhyuk-yang/",
+    "photo": "notion/joonhyuk-yang-card.jpg"
    }
   ]
  },
