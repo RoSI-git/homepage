@@ -296,25 +296,37 @@ def sync_members():
 
 
 # the MEMBERS page people look at in Notion (a linked view of LABDB_family with its own order);
-# the Members page on the site lists people in that same order
+# the Members page on the site lists people in that same order. If that page can't be read
+# (it is no longer public as of 2026-12-26), use the database's "현원 only" table view instead.
 MEMBERS_VIEW_PAGE = "33e626c9-6abc-47d6-bc2c-a5b56148e518"
+MEMBERS_DB_VIEW = "424abcc9-0e34-80bc-9a97-000c79a73c93"   # LABDB_family view "현원 only"
 
 
 def members_view_order(rows, rm):
     if args.dump: return rows
+    coll = rm["block"][FAMILY_DB].get("collection_id")
+    space = rm["block"][FAMILY_DB].get("space_id")
+    def by(ids, what):
+        pos = {i: k for k, i in enumerate(ids)}
+        log("member order: from %s (%d rows)" % (what, len(ids)))
+        return sorted(rows, key=lambda r: pos.get(r["id"], 10000))
     try:
         page = notion.load_page(MEMBERS_VIEW_PAGE)
-        coll = rm["block"][FAMILY_DB].get("collection_id")
         for b in page.get("block", {}).values():
             if b.get("type") in ("collection_view", "collection_view_page") and b.get("view_ids"):
                 cid = b.get("collection_id") or (b.get("format") or {}).get("collection_pointer", {}).get("id")
                 if cid != coll: continue
-                ids, _ = notion.query(cid, b["view_ids"][0], b.get("space_id") or rm["block"][FAMILY_DB]["space_id"])
-                pos = {i: k for k, i in enumerate(ids)}
-                log("member order: from the MEMBERS page view (%d rows)" % len(ids))
-                return sorted(rows, key=lambda r: pos.get(r["id"], 10000))
+                ids, _ = notion.query(cid, b["view_ids"][0], b.get("space_id") or space)
+                return by(ids, "the MEMBERS page view")
+        log("member order: MEMBERS page view not found")
     except Exception as e:
-        log("member order: MEMBERS page view not readable (%s), using the database order" % e)
+        log("member order: MEMBERS page view not readable (%s)" % e)
+    try:
+        ids, _ = notion.query(coll, MEMBERS_DB_VIEW, space)
+        if ids: return by(ids, "the database view '현원 only'")
+    except Exception as e:
+        log("member order: database view not readable (%s)" % e)
+    log("member order: using the database order")
     return rows
 
 
@@ -372,7 +384,7 @@ def sync_member_list(rows, rm, get):
             g = status   # a new status added in Notion gets its own group (shown before Alumni)
         name = N(plain(get(b, "name")))
         x = dict(extras.get(name.lower(), {}))
-        x.pop("group", None)
+        x.pop("group", None); x.pop("name", None)   # the name is spelled as in Notion
         person = {"name": name, "name_ko": x.pop("name_ko", "")}
         person.update(x)
         if b["id"] in MEMBER_URLS: person["page"] = MEMBER_URLS[b["id"]]

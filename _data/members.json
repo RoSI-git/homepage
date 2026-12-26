@@ -124,16 +124,16 @@
     "page": "/members/woohyeong/"
    },
    {
-    "name": "Junsu Kim",
-    "name_ko": "김준수",
-    "photo": "notion/junsu-card.jpg",
-    "page": "/members/junsu/"
-   },
-   {
     "name": "Sangyeon Yoon",
     "name_ko": "",
     "page": "/members/sang-yeon/",
     "photo": "notion/sang-yeon-card.jpg"
+   },
+   {
+    "name": "Junsu Kim",
+    "name_ko": "김준수",
+    "photo": "notion/junsu-card.jpg",
+    "page": "/members/junsu/"
    }
   ]
  },
@@ -141,16 +141,10 @@
   "group": "Research Intern",
   "people": [
    {
-    "name": "JongWon Choi",
+    "name": "Jongwon Choi",
     "name_ko": "최종원",
     "photo": "notion/jongwon-choi-card.jpg",
     "page": "/members/jongwon-choi/"
-   },
-   {
-    "name": "Sanghyeon Park",
-    "name_ko": "",
-    "page": "/members/sanghyeon-park/",
-    "photo": "notion/sanghyeon-park-card.jpg"
    },
    {
     "name": "Jaedeok Kim",
@@ -163,6 +157,12 @@
     "name_ko": "",
     "page": "/members/joonhyuk-yang/",
     "photo": "notion/joonhyuk-yang-card.jpg"
+   },
+   {
+    "name": "Sanghyeon Park",
+    "name_ko": "",
+    "page": "/members/sanghyeon-park/",
+    "photo": "notion/sanghyeon-park-card.jpg"
    }
   ]
  },
