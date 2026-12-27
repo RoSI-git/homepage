@@ -193,7 +193,8 @@ def sync_board():
             changed += 1
             log("  rendered", slug, "-", c["title"][:50])
         tag = c["badges"][0] if c["badges"] else ""
-        fm = ["---", "title: " + yq(c["title"]), "date: " + c["date"], "kind: " + c["kind"], "tag: " + yq(tag),
+        body = lab_copy(body)
+        fm = ["---", "title: " + yq(lab_copy(c["title"])), "date: " + c["date"], "kind: " + c["kind"], "tag: " + yq(tag),
               "badges: [" + ", ".join(yq(x) for x in c["badges"]) + "]", "image: " + yq(cover),
               "show_cover: " + ("true" if show_cover else "false"), "order: %d" % c["order"],
               "notion_id: " + c["id"], "---", ""]
@@ -714,13 +715,15 @@ def home_slides(rm):
     return out
 
 
+OLD_NAME = re.compile(r"(?<![A-Za-z0-9_./-])CVSP(?![A-Za-z0-9_-])")
+
+
 def lab_copy(value):
-    """Use the current name in home and recruitment copy only."""
-    return (value.replace("Computer Vision & Signal Processing Lab", "Robotics and Spatial Intelligence Lab")
-            .replace("CVSP Lab", "RoSI Lab")
-            .replace("CVSP promotes", "RoSI promotes")
-            .replace("CVSP values", "RoSI values")
-            .replace("CVSP seeks", "RoSI seeks"))
+    """Show the lab's current name (RoSI) wherever Notion text still says CVSP.
+    Web addresses (pnu-cvsp.com, github.com/cvsp-lab) are lower case and stay as they are."""
+    value = re.sub(r"Computer Vision (?:&|&amp;|and) Signal Processing Lab(?:oratory)?",
+                   "Robotics and Spatial Intelligence Lab", value)
+    return OLD_NAME.sub("RoSI", value)
 
 
 def sync_home():
