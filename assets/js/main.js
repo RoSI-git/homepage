@@ -52,7 +52,7 @@ window.cvspReach = function (el, fn) {
   /* ---------- publications ---------- */
   var pubs = document.querySelector("[data-pubs]");
   if (pubs) {
-    var state = { scope: "intl", type: "all", q: "" };
+    var state = { scope: "intl", type: "conference", q: "" };
     var tabs = pubs.querySelectorAll("[data-scope]");
     var chips = pubs.querySelectorAll(".chip[data-type]");
     var search = pubs.querySelector("#pub-search");
@@ -79,6 +79,9 @@ window.cvspReach = function (el, fn) {
             if (on) loaded++;
           });
           sec.hidden = loaded === 0;
+          /* 연도 바로가기: 지금 분류(Conference/Journal)에 논문이 없는 연도는 숨깁니다. */
+          var jump = panel.querySelector('.year-jump a[href="#' + sec.id + '"]');
+          if (jump) jump.hidden = visible === 0;
           var c = sec.querySelector(".year-label .count");
           if (c) c.textContent = visible;
           shown += visible;
