@@ -657,6 +657,24 @@
   "figure": "C36.mp4"
  },
  {
+  "id": "C35",
+  "type": "conference",
+  "year": 2026,
+  "title": "Generating 3D Gaussian Motion Fields for Dynamic Scene Video from Single Image",
+  "venue": "International Conference on Electronics, Information, and Communication (ICEIC). Jan. 2026",
+  "authors": [
+   "Sohyeong Kim*",
+   "Hyeongju Mun*",
+   "In-Hwan Jin*",
+   "Kyeongbo Kong†"
+  ],
+  "tags": [
+   "World Modeling",
+   "Gaussian Splatting"
+  ],
+  "figure": "C35.jpg"
+ },
+ {
   "id": "J24",
   "type": "journal",
   "year": 2025,
@@ -729,24 +747,6 @@
    "Vision-Language Model"
   ],
   "figure": "J21.jpg"
- },
- {
-  "id": "C35",
-  "type": "conference",
-  "year": 2025,
-  "title": "Generating 3D Gaussian Motion Fields for Dynamic Scene Video from Single Image",
-  "venue": "International Conference on Electronics, Information, and Communication (ICEIC). Jan. 2026",
-  "authors": [
-   "Sohyeong Kim*",
-   "Hyeongju Mun*",
-   "In-Hwan Jin*",
-   "Kyeongbo Kong†"
-  ],
-  "tags": [
-   "World Modeling",
-   "Gaussian Splatting"
-  ],
-  "figure": "C35.jpg"
  },
  {
   "id": "C34",
