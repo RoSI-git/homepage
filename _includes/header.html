@@ -15,9 +15,10 @@
     </nav>
   </div>
 </header>
-{% if page.slug == 'index' %}<script>/* home: at the top of the page the bar is transparent (the hero shows through); once scrolled it turns translucent white */
+{% if page.slug == 'index' %}<script>/* home: the bar keeps the light-on-navy look; at the very top it is transparent (the hero shows through), once scrolled it turns solid navy */
 (function () {
   var h = document.querySelector(".site-header"), on = null;
-  var set = function () { var top = window.scrollY < 8; if (top !== on) { on = top; h.classList.toggle("is-top", top); } };
+  h.classList.add("is-top");
+  var set = function () { var solid = window.scrollY >= 8; if (solid !== on) { on = solid; h.classList.toggle("is-solid", solid); } };
   set(); window.addEventListener("scroll", set, { passive: true });
 })();</script>{% endif %}

@@ -126,6 +126,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-header.is-top .brand-logo-light { display: block; }
 .site-header.is-top .site-nav a { color: #dfe8f5; }
 .site-header.is-top .site-nav a:hover, .site-header.is-top .site-nav a.is-active { color: #fff; background: rgba(255, 255, 255, .14); }
+/* home, scrolled: the bar stays navy (same colour as the hero) instead of turning white */
+.site-header.is-top.is-solid { background: color-mix(in srgb, var(--hero-bg) 92%, transparent); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom-color: rgba(255, 255, 255, .08); }
 /* phone menu open: the bar is solid white like the menu below it */
 .nav-open .site-header.is-top { background: #fff; color: var(--ink); border-bottom-color: var(--line); }
 .nav-open .site-header.is-top .brand-logo-dark { display: block; }
