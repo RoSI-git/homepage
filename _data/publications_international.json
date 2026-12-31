@@ -1,5 +1,20 @@
 [
  {
+  "id": "J36",
+  "type": "journal",
+  "year": 2027,
+  "title": "Agent-Guided Scene Adaptation for Open-Vocabulary Detection Across Repeated Robot Visits",
+  "venue": "IEEE Robotics and Automation Letters (IEEE RA-L), 2027,",
+  "authors": [
+   "Daun Jeong*",
+   "Sohyeon Kim*",
+   "Jouwon Song",
+   "kyungman Yu",
+   "Kyeongbo Kong†"
+  ],
+  "note": "ICRA 2027 Presentation"
+ },
+ {
   "id": "J35",
   "type": "journal",
   "year": 2027,

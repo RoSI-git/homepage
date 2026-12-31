@@ -1,5 +1,13 @@
 [
  {
+  "title": "과제명",
+  "funder": "",
+  "start": "2026.12",
+  "end": "",
+  "status": "ongoing",
+  "image": "447abcc90e34.jpg"
+ },
+ {
   "title": "모빌리티 특화 AI 반도체 풀스택 ICC",
   "funder": "글로컬대학",
   "start": "2026.10",

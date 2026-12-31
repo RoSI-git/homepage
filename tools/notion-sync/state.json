@@ -708,6 +708,12 @@
    "show_cover": false,
    "slug": "gallery-2026-12-06-1"
   },
+  "447abcc9-0e34-8012-bbbb-f1e629b22609": {
+   "cover": "board/gallery-2026-12-30-1/01.jpg",
+   "edited": 1798693297418,
+   "show_cover": false,
+   "slug": "gallery-2026-12-30-1"
+  },
   "45ec0b04-9111-48fc-8e3d-0d8703f6e17a": {
    "cover": "board/life-2023-08-03-1.jpg",
    "edited": 1792686329395,
@@ -1112,7 +1118,7 @@
    "slug": "changwoo"
   },
   "ca43074d-47c9-43c3-8399-8bbfd5251144": {
-   "edited": 1795714389820,
+   "edited": 1798691615265,
    "slug": "sohyeon"
   },
   "d8929ead-a6cc-430d-b9ae-700fa0859124": {
@@ -1143,6 +1149,7 @@
   "365abcc90e34": "attachment:3e1a93ca-9d67-49de-aba3-9332717cf5f4:image.png",
   "36b569d369eb": "https://prod-files-secure.s3.us-west-2.amazonaws.com/af3510da-95af-4d42-8f3a-4845102cda65/731f2b29-3bb9-4f8f-ab2a-2810a8102485/confidential.png",
   "432abcc90e34": "https://prod-files-secure.s3.us-west-2.amazonaws.com/af3510da-95af-4d42-8f3a-4845102cda65/8fb2abe4-1996-4e1b-aaaa-c86d005feac6/confidential.png",
+  "447abcc90e34": "https://prod-files-secure.s3.us-west-2.amazonaws.com/af3510da-95af-4d42-8f3a-4845102cda65/8fb2abe4-1996-4e1b-aaaa-c86d005feac6/confidential.png",
   "4d0abcc90e34": "attachment:78963fca-08da-4bd0-91b5-30764e8b934b:image.png",
   "4da017530b90": "https://prod-files-secure.s3.us-west-2.amazonaws.com/af3510da-95af-4d42-8f3a-4845102cda65/731f2b29-3bb9-4f8f-ab2a-2810a8102485/confidential.png",
   "5103ddee6b09": "https://prod-files-secure.s3.us-west-2.amazonaws.com/af3510da-95af-4d42-8f3a-4845102cda65/731f2b29-3bb9-4f8f-ab2a-2810a8102485/confidential.png",
