@@ -22,8 +22,8 @@
   "title": "HeadReconKV: Accelerating Query-Agnostic KV Cache Compression via Head-Selective Context Reconstruction",
   "venue": "IEEE Access, 2027",
   "authors": [
-   "Changwoo Baek",
-   "Kyeongbo Kong"
+   "Changwoo Baek*",
+   "Kyeongbo Kong†"
   ],
   "figure": "J35.jpg"
  },
